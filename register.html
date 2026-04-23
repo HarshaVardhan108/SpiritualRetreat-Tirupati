@@ -126,6 +126,26 @@
             animation: slideFade 1.1s ease both;
         }
 
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffd54f, #ff8f3f, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 12px rgba(255, 143, 63, 0.4);
+            animation: slideFade 0.8s ease both, glowPulse 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        @keyframes glowPulse {
+            0% { filter: drop-shadow(0 0 8px rgba(255, 143, 63, 0.5)); }
+            100% { filter: drop-shadow(0 0 20px rgba(255, 143, 63, 0.8)); }
+        }
+
         form {
             display: flex;
             flex-direction: column;
@@ -277,13 +297,24 @@
             transform: scale(0.985);
         }
 
-        .btn[disabled] {
+.btn[disabled] {
             cursor: not-allowed;
             opacity: 0.9;
             filter: grayscale(0.1);
             transform: none;
             color: #f3f4f6;
             background: #6b7280;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(96deg, #25D366 0%, #128C7E 100%);
+            box-shadow: 0 12px 34px rgba(37, 211, 102, 0.34);
+            border: 1px solid rgba(37, 211, 102, 0.5);
+            margin-top: 0.5rem;
+        }
+
+        .whatsapp-btn:hover {
+            box-shadow: 0 16px 38px rgba(37, 211, 102, 0.45);
         }
 
         .status-text {
@@ -371,7 +402,7 @@
         <section class="card" aria-label="Registration Form">
             <h1 id="campTitle">Spiritual Retreat in Holy Tirupati</h1>
             <p class="sub">Event Registration Form</p>
-            <p class="retreat-note">For young men aged 18-30 only. Retreat dates: 11 May 2026 to 17 May 2026. Total contribution: Rs. 2,000 only, including stay and food.</p>
+            <p class="retreat-note">For young men aged 18-30 only. Retreat dates: 11 May 2026 to 17 May 2026. </p>
 
             <form id="registrationForm">
                 <div class="field" style="--idx:1;">
@@ -389,160 +420,77 @@
                     <input class="input" type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. +91 9876543210" required>
                 </div>
 
-                <div class="field" style="--idx:4;">
-                    <label for="dob">Date of Birth</label>
-                    <input class="input" type="date" id="dob" name="dob" required>
+<div class="field" style="--idx:4;">
+                    <label for="city">City</label>
+                    <input class="input" type="text" id="city" name="city" placeholder="Enter your city" required>
                 </div>
 
                 <div class="field" style="--idx:5;">
-                    <label for="branch">Branch</label>
-                    <input class="input" type="text" id="branch" name="branch" placeholder="eg. CSE, EEE, CSE(SF)" required>
+                    <label for="status">Status</label>
+                    <select class="select" id="status" name="status" required>
+                        <option value="" selected disabled>Select status</option>
+                        <option value="Married">Married</option>
+                        <option value="Single">Single</option>
+                        <option value="Student">Student</option>
+                        <option value="Other">Other</option>
+                    </select>
                 </div>
 
                 <div class="field" style="--idx:6;">
-                    <label for="year">Year</label>
-                    <select class="select" id="year" name="year" required>
-                        <option value="" selected disabled>Select your year</option>
-                        <option value="1st Year">1st Year</option>
-                        <option value="2nd Year">2nd Year</option>
-                        <option value="3rd Year">3rd Year</option>
-                        <option value="4th Year">4th Year</option>
-                    </select>
+                    <label for="state">State</label>
+                    <input class="input" type="text" id="state" name="state" placeholder="Enter your state" required>
                 </div>
 
                 <div class="field" style="--idx:7;">
-                    <label for="college">College Name</label>
-                    <select class="select" id="college" name="college" required>
-                        <option value="" selected disabled>Select your college</option>
-                        <option value="SVU">SVU</option>
-                        <option value="SVCE">SVCE</option>
-                        <option value="MBU">MBU</option>
-                        <option value="Annamacharya College">Annamacharya College</option>
-                        <option value="IIT">IIT</option>
-                        <option value="IISER">IISER</option>
-                        <option value="Other">Other</option>
-                    </select>
-                    <input
-                        class="input"
-                        type="text"
-                        id="collegeOther"
-                        name="collegeOther"
-                        placeholder="Enter your college name"
-                        style="display:none; margin-top:10px;"
-                    >
+                    <label for="queries">Any Queries</label>
+                    <textarea class="input" id="queries" name="queries" rows="3" placeholder="Describe any queries or additional information..."></textarea>
                 </div>
 
-                <div class="field" style="--idx:8;">
-                    <label for="paymentMode">Mode of Payment</label>
-                    <select class="select" id="paymentMode" name="paymentMode" required>
-                        <option value="Online Payment (UPI/QR)" selected>Online Payment (UPI/QR)</option>
-                        <option value="Cash">Cash</option>
-                    </select>
-                </div>
-
-                <div class="field" style="--idx:9;">
-                    <label for="amountPaid">Amount Paid</label>
-                    <input class="input" type="text" id="amountPaid" name="amountPaid" placeholder="e.g. 2000">
-                </div>
-
-                <div class="field" style="--idx:10;">
-                    <label for="amountPaidTo">Paid to</label>
-                    <input class="input" type="text" id="amountPaidTo" name="amountPaidTo" placeholder="Enter name of the Mentor you paid to">
-                </div>
+                <a href="https://chat.whatsapp.com/PLACEHOLDER_GROUP_LINK_HERE" class="btn whatsapp-btn" target="_blank" rel="noopener">Join WhatsApp Group</a>
 
                 <button id="submitBtn" class="btn" type="submit">Submit Registration</button>
                 <p id="formStatus" class="status-text" aria-live="polite"></p>
             </form>
+            <div id="successMessage" style="display: none; margin-top: 1rem; padding: 1.5rem; background: rgba(46, 125, 50, 0.2); border: 1px solid rgba(76, 175, 80, 0.5); border-radius: 1rem; text-align: center; color: #c8e6c9;">
+                <h2 style="margin: 0 0 0.5rem 0; color: #a5d6a7;">✅ Registration Submitted!</h2>
+                <p style="margin: 0; font-size: 1.1rem;">We will soon contact you for further registration details</p>
+            </div>
         </section>
     </main>
     <script>
         // Paste your deployed Google Apps Script Web App URL below.
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxG2ngxRhJYVqlmTYKsDfWmpkrVD-4Z1_spfbAShVZ8jbht8Q9fwtO2S_XKwasbAUZ_vQ/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx2ZiFOrXQt8eiMhjejqhUX-UdOfgq-jYNDrOSn84vU-nG2HJCcIizn5nYMC5VPIy-f/exec";
 
         const form = document.getElementById("registrationForm");
         const submitBtn = document.getElementById("submitBtn");
         const formStatus = document.getElementById("formStatus");
+        const successMessage = document.getElementById("successMessage");
         const campTitle = document.getElementById("campTitle");
         const fullNameInput = document.getElementById("fullName");
         const emailInput = document.getElementById("email");
         const whatsappInput = document.getElementById("whatsapp");
-        const dobInput = document.getElementById("dob");
-        const branchInput = document.getElementById("branch");
-        const yearInput = document.getElementById("year");
-        const collegeInput = document.getElementById("college");
-        const collegeOtherInput = document.getElementById("collegeOther");
-        const paymentModeInput = document.getElementById("paymentMode");
-        const amountPaidInput = document.getElementById("amountPaid");
-        const amountPaidToInput = document.getElementById("amountPaidTo");
+        const cityInput = document.getElementById("city");
+        const statusInput = document.getElementById("status");
+        const stateInput = document.getElementById("state");
+        const queriesInput = document.getElementById("queries");
         document.title = "Register | Spiritual Retreat in Holy Tirupati";
         campTitle.textContent = "Spiritual Retreat in Holy Tirupati";
 
-        function getAgeOnRetreatStart(dobValue) {
-            const retreatStart = new Date("2026-05-11T00:00:00");
-            const dob = new Date(`${dobValue}T00:00:00`);
-            let age = retreatStart.getFullYear() - dob.getFullYear();
-            const hasBirthdayPassed =
-                retreatStart.getMonth() > dob.getMonth() ||
-                (retreatStart.getMonth() === dob.getMonth() && retreatStart.getDate() >= dob.getDate());
 
-            if (!hasBirthdayPassed) age -= 1;
-            return age;
-        }
-
-        function validateAge() {
-            if (!dobInput.value) {
-                dobInput.setCustomValidity("");
-                return true;
-            }
-
-            const age = getAgeOnRetreatStart(dobInput.value);
-            const isEligible = age >= 18 && age <= 30;
-            dobInput.setCustomValidity(isEligible ? "" : "This retreat is for young men aged 18-30 as of 11 May 2026.");
-            return isEligible;
-        }
-
-        function toggleCollegeOtherField() {
-            const isOther = collegeInput.value === "Other";
-            collegeOtherInput.style.display = isOther ? "block" : "none";
-            collegeOtherInput.required = isOther;
-            if (!isOther) collegeOtherInput.value = "";
-        }
-
-        collegeInput.addEventListener("change", toggleCollegeOtherField);
-        dobInput.addEventListener("change", validateAge);
-        toggleCollegeOtherField();
 
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            if (SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
-                formStatus.textContent = "Add your Apps Script Web App URL in register.html to enable submit.";
-                return;
-            }
 
-            if (!validateAge()) {
-                formStatus.textContent = "This retreat is for young men aged 18-30 as of 11 May 2026.";
-                dobInput.reportValidity();
-                return;
-            }
 
-            const paymentMode = paymentModeInput.value;
-            const collegeValue = collegeInput.value === "Other"
-                ? collegeOtherInput.value.trim()
-                : collegeInput.value.trim();
             const payload = {
                 name: fullNameInput.value.trim(),
                 email: emailInput.value.trim(),
                 whatsapp: whatsappInput.value.trim(),
-                dob: dobInput.value,
-                branch: branchInput.value.trim(),
-                year: yearInput.value.trim(),
-                Year: yearInput.value.trim(),
-                yearOfStudy: yearInput.value.trim(),
-                college: collegeValue,
-                paymentMode: paymentMode,
-                cashAmount: amountPaidInput.value.trim() || (paymentMode.toLowerCase().includes("online") ? "2000" : "N/A"),
-                amountPaidTo: amountPaidToInput.value.trim()
+                city: cityInput.value.trim(),
+                status: statusInput.value.trim(),
+                state: stateInput.value.trim(),
+                queries: queriesInput.value.trim()
             };
 
             submitBtn.disabled = true;
@@ -556,7 +504,9 @@
                     body: new URLSearchParams(payload)
                 });
 
-                window.location.href = "success.html";
+                form.style.display = "none";
+                formStatus.style.display = "none";
+                successMessage.style.display = "block";
             } catch (error) {
                 formStatus.textContent = "Submission failed. Please check your Apps Script URL and deployment permissions.";
                 submitBtn.disabled = false;
