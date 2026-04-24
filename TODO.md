@@ -7,3 +7,14 @@
 - [x] Update TODO.md with completion
 - [x] Attempt task completion
 
+---
+
+# Task: Move WhatsApp group link from registration page to success page
+
+## Steps to complete:
+- [x] Remove WhatsApp button from register.html form
+- [x] Remove unused `.whatsapp-btn` CSS from register.html
+- [x] Add WhatsApp button to success.html actions
+- [x] Add `.whatsapp-btn` CSS to success.html
+- [x] Update TODO.md with completion
+
