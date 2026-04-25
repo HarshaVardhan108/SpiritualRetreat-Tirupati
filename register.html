@@ -367,6 +367,27 @@
             100% { background-position: 0% 50%; }
         }
 
+        .chat-section {
+            padding: 1.2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(37, 211, 102, 0.25);
+            background: rgba(37, 211, 102, 0.08);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-section h2 {
+            margin: 0 0 0.4rem 0;
+            font-size: 1.15rem;
+            color: #ffd54f;
+        }
+
+        .chat-section p {
+            margin: 0 0 0.8rem 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
         @media (max-width: 640px) {
             .card {
                 padding: 1.6rem 1rem;
@@ -405,27 +426,33 @@
             <p class="retreat-note">For young men aged 18-30 only. Retreat dates: 11 May 2026 to 17 May 2026. </p>
 
             <form id="registrationForm">
-                <div class="field" style="--idx:1;">
+                <div class="chat-section field" style="--idx:1;">
+                    <h2>Chat with us</h2>
+                    <p>Have questions before registering? Reach out on WhatsApp.</p>
+                    <a class="btn whatsapp-btn" href="https://wa.me/918712344311" target="_blank" rel="noopener" style="text-decoration:none;">💬 Chat on WhatsApp</a>
+                </div>
+
+                <div class="field" style="--idx:2;">
                     <label for="fullName">Name</label>
                     <input class="input" type="text" id="fullName" name="name" placeholder="Enter your full name" required>
                 </div>
 
-                <div class="field" style="--idx:2;">
+                <div class="field" style="--idx:3;">
                     <label for="email">Email</label>
                     <input class="input" type="email" id="email" name="email" placeholder="Enter your email address" required>
                 </div>
 
-                <div class="field" style="--idx:3;">
+                <div class="field" style="--idx:4;">
                     <label for="whatsapp">WhatsApp Number</label>
                     <input class="input" type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. +91 9876543210" required>
                 </div>
 
-<div class="field" style="--idx:4;">
+                <div class="field" style="--idx:5;">
                     <label for="city">City</label>
                     <input class="input" type="text" id="city" name="city" placeholder="Enter your city" required>
                 </div>
 
-                <div class="field" style="--idx:5;">
+                <div class="field" style="--idx:6;">
                     <label for="status">Status</label>
                     <select class="select" id="status" name="status" required>
                         <option value="" selected disabled>Select status</option>
@@ -436,12 +463,12 @@
                     </select>
                 </div>
 
-                <div class="field" style="--idx:6;">
+                <div class="field" style="--idx:7;">
                     <label for="state">State</label>
                     <input class="input" type="text" id="state" name="state" placeholder="Enter your state" required>
                 </div>
 
-                <div class="field" style="--idx:7;">
+                <div class="field" style="--idx:8;">
                     <label for="queries">Any Queries</label>
                     <textarea class="input" id="queries" name="queries" rows="3" placeholder="Describe any queries or additional information..."></textarea>
                 </div>
